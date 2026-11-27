@@ -9,6 +9,7 @@ const Module3: React.FC = () => {
   const { inputText, fileName, setInputText, setFileName } = useFileContext();
   const [outputText, setOutputText] = useState('');
   const [mode, setMode] = useState<'remove' | 'restore'>('remove');
+  const [positions, setPositions] = useState<number[]>([]);
   const [positionsFile, setPositionsFile] = useState<File | null>(null);
   const [positionsFileName, setPositionsFileName] = useState<string | null>(null);
   const [error, setError] = useState('');
@@ -22,8 +23,13 @@ const Module3: React.FC = () => {
     setError('');
 
     if (mode === 'remove') {
-      const { result } = removeSpaces(inputText);
+      const { result, positions: spacePositions } = removeSpaces(inputText);
       setOutputText(result);
+      setPositions(spacePositions);
+      downloadTextFile(
+        spacePositions.map(String).join('\n'),
+        `${fileName || 'text'}_space_positions.txt`
+      );
     } else {
       if (!positionsFile) {
         setError('Выберите файл позиций');

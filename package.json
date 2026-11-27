@@ -2,6 +2,7 @@
   "name": "text-processing",
   "private": true,
   "version": "0.0.0",
+  "homepage": "https://vasyashi.github.io/text-processing",
   "type": "module",
   "scripts": {
     "dev": "vite",

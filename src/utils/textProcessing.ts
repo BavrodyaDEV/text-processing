@@ -60,15 +60,15 @@ export function removeSpaces(text: string): { result: string; positions: number[
 }
 
 export function restoreSpaces(text: string, positions: number[]): string {
+  const posSet = new Set(positions);
   let result = '';
-  let posIndex = 0;
+  let textIndex = 0;
   for (let i = 0; i < text.length + positions.length; i++) {
-    if (posIndex < positions.length && i === positions[posIndex]) {
+    if (posSet.has(i)) {
       result += ' ';
-      posIndex++;
-    }
-    if (i - posIndex < text.length) {
-      result += text[i - posIndex];
+    } else {
+      result += text[textIndex];
+      textIndex++;
     }
   }
   return result;
