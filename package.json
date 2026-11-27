@@ -2,7 +2,7 @@
   "name": "text-processing",
   "private": true,
   "version": "0.0.0",
-  "homepage": "https://bavrodyadev.github.io/text-processing",
+  "homepage": "https://bavrodyadev.github.io/text-processing/",
   "type": "module",
   "scripts": {
     "dev": "vite",
